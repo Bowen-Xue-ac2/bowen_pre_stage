@@ -16,7 +16,7 @@ This is the public distribution repository for the built sites. Editable authori
 
 | Project | What you can explore | Open |
 | --- | --- | --- |
-| **Mr.3D · Annual Variance Review** | An eight-slide review of sales, costs and profit at a simulated dice-tower workshop | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/mr-3d/#/1) |
+| **Mr.3D · Annual Variance Review** | An eight-slide review of desktop printer assembly, break-even volume and annual budget variances | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/mr-3d/#/1) |
 | **Schneider Electric · Impact 2030** | A 12-slide social impact assessment with interactive diagrams for energy access and supplier emissions | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
 | **People & Organisations · Topic 4** | Servant vs traditional leadership, told with animated visuals and staged reveals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/ppl-org/#/1) |
 | **US Airlines · Economy** | Fuel costs, price elasticity, and how airlines respond to rivals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/economy-pre/#/1) |
