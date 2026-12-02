@@ -1,0 +1,15 @@
+:root{--paper:#f7f6ef;--ink:#183c39;--accent:#176c5e}
+body{background:var(--paper)}
+.reveal{color:var(--ink);font:36px/1.35 system-ui,sans-serif;--r-background-color:var(--paper);--r-link-color:var(--accent)}
+.reveal .slides section{text-align:left;box-sizing:border-box;padding:32px 60px}
+h1,h2,p,figure{margin:0}
+.reveal h1{font-size:108px;letter-spacing:-.05em;margin:18px 0}
+.reveal h2{font-size:60px;margin:14px 0 24px}
+.kicker{font:600 23px/1.3 system-ui;color:var(--accent);border-top:3px solid;padding-top:16px}
+.reveal pre{position:relative;width:100%;margin:0;background:#272822;box-sizing:border-box;padding:20px;border-radius:8px}
+.reveal pre code{font:30px/1.55 monospace;max-height:385px;overflow:auto;display:block;tab-size:2}
+.caption,figcaption{font-size:24px;line-height:1.45;margin-top:18px}
+.panels{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+.panels div{background:#e6ece6;display:grid;justify-items:center;padding:12px;gap:6px}
+.panels img{width:100%;height:295px;object-fit:contain}
+.panels span{font-size:23px;font-weight:600}
