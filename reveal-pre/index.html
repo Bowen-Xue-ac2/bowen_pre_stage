@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>演示台面 · 合成占位</title>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="vendor/monokai.css"><link rel="stylesheet" href="deck.css"></head>
+<body><main class="reveal"><div class="slides">
+<section><p class="kicker">合成占位 / 封面</p><h1>演示台面</h1><p>图表与代码的投影预览</p><aside class="notes">用右方向键进入代码页，再逐步推进高亮。</aside></section>
+<section><p class="kicker">合成占位 / CODE</p><h2>逐行查看标签生成</h2><pre><code class="language-javascript" data-line-numbers="1|2-3|4">function figureLabel(asset) {
+  const { id, format } = asset;
+  const label = [id, format].join(" / ");
+  return label;
+}</code></pre><p class="caption">来源：本项目合成片段 · label-v1.js.txt · 第 1–5 行</p><aside class="notes">先看函数入口，再看标签拼接，最后看返回值。</aside></section>
+<section><p class="kicker">合成占位 / FIGURE</p><h2>长图与局部放大</h2><figure><div class="panels"><div><img src="figures/panels-v1.svg" alt="纵向排列的圆形 A 与方形 B"><span>全图 · SVG</span></div><div><img src="figures/panel-b-v1.png" alt="下半幅方形 B 的独立示意"><span>局部 B · PNG</span></div></div><figcaption>合成几何示意。右侧单独展示下半幅形状，便于投影辨认。<br>来源：本项目合成素材 · panels-v1 / panel-b-v1</figcaption></figure><aside class="notes">指出全图 B 区域，再看右侧细节。形状只用于检验版式。</aside></section>
+</div></main><script src="vendor/reveal.js"></script><script src="vendor/highlight.js"></script><script src="vendor/notes.js"></script>
+<script>Reveal.initialize({width:1280,height:720,margin:0.06,hash:true,transition:'fade',slideNumber:true,plugins:[RevealHighlight,RevealNotes]});</script></body></html>
