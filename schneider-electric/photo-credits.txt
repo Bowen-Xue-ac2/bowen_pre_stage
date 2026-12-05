@@ -17,3 +17,5 @@ https://sdgs.un.org/goals/goal13
 
 Opening emblem — Schneider Electric, vector path from Simple Icons.
 https://github.com/simple-icons/simple-icons/blob/develop/icons/schneiderelectric.svg
+
+Goals 13, 4 and 8: English colour icons, United Nations. Live images: https://sdgs.un.org/sites/default/files/goals/ . Embedded copies: https://github.com/UNDP-Data/sdg-labelling-app/tree/main/assets/icons/en/colour .

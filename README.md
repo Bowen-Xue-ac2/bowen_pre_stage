@@ -17,7 +17,7 @@ This is the public distribution repository for the built sites. Editable authori
 | Project | What you can explore | Open |
 | --- | --- | --- |
 | **Mr.3D · Annual Variance Review** | An eight-slide review of desktop printer assembly, break-even volume and annual budget variances | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/mr-3d/#/1) |
-| **Schneider Electric · Impact 2030** | An 18-slide presentation on decent work, customer decarbonisation and energy-transition skills | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
+| **Schneider Electric · Impact 2030** | A 16-slide presentation on decent work, customer decarbonisation and energy-transition skills | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
 | **People & Organisations · Topic 4** | Servant vs traditional leadership, told with animated visuals and staged reveals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/ppl-org/#/1) |
 | **US Airlines · Economy** | Fuel costs, price elasticity, and how airlines respond to rivals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/economy-pre/#/1) |
 | **SILCAI · Product Sandbox** | Rearrange a simulated mobile homepage and try a proposed feature | [Open showcase](https://bowen-xue-ac2.github.io/bowen_pre_stage/silcai-sandbox/) |
@@ -30,13 +30,13 @@ This is the public distribution repository for the built sites. Editable authori
 | --- | --- |
 | 1–3 | Animated emblem, presenters and SEIL mission |
 | 4–5 | Decent Work bar chart, followed by the environmental and social cases |
-| 6–8 | Customer decarbonisation, environmental Theory of Change pathway, and internal and external stakeholders |
-| 9–12 | Energy-transition skills, youth programme evidence, the editable social Theory of Change table, and internal and external stakeholders |
+| 6–8 | Customer decarbonisation, environmental five-stop Theory of Change timeline, and internal and external stakeholders |
+| 9–12 | Energy-transition skills, youth programme evidence, the five-stop social Theory of Change timeline, and internal and external stakeholders |
 | 13 | Part 4 full-chain operations diagram |
-| 14–16 | SDGs 13, 4 and 8, one goal per slide |
-| 17–18 | Conclusion and references |
+| 14 | Three UN icon cards for SDGs 13, 4 and 8 |
+| 15–16 | Conclusion and references |
 
-The first two clicks reveal the opening questions. The static PowerPoint includes the complete environmental model in the notes to slide 7. [Slide plan](schneider-electric/slide-plan.txt) · [15-slide rollback checkpoint](https://github.com/Bowen-Xue-ac2/bowen_pre_stage/tree/schneider-15p-before-case-redesign/schneider-electric)
+The first two clicks reveal the opening questions. On slides 7 and 11, each click or arrow key advances one stage. Select a stage or drag the marker to revisit it. The static PowerPoint shows both complete pathways with editable text and includes the original models in the slide notes. [Slide plan](schneider-electric/slide-plan.txt) · [15-slide rollback checkpoint](https://github.com/Bowen-Xue-ac2/bowen_pre_stage/tree/schneider-15p-before-case-redesign/schneider-electric)
 
 ### SILCAI · Product Sandbox
 
