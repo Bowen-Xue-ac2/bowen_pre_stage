@@ -30,13 +30,14 @@ This is the public distribution repository for the built sites. Editable authori
 | --- | --- |
 | 1–3 | Animated emblem, presenters and SEIL mission |
 | 4–5 | Decent Work bar chart, followed by the environmental and social cases |
-| 6–8 | Customer decarbonisation, environmental five-stop Theory of Change timeline, and internal and external stakeholders |
-| 9–12 | Energy-transition skills, youth programme evidence, the five-stop social Theory of Change timeline, and internal and external stakeholders |
+| 6–7 | Customer decarbonisation and its internal and external stakeholders |
+| 8–10 | Energy-transition skills, youth programme reach, and internal and external stakeholders |
+| 11–12 | Environmental and social Theories of Change, each in five stages |
 | 13 | Part 4 full-chain operations diagram |
 | 14 | Three UN icon cards for SDGs 13, 4 and 8 |
 | 15–16 | Conclusion and references |
 
-The first click reveals the SEIL title. The second adds Group 5 and the presentation date. On slides 7 and 11, each click or arrow key advances one stage. The social case on slide 11 pages horizontally between stages. Select a stage or drag the marker to revisit it. The static PowerPoint shows both complete pathways with editable text and includes the original models in the slide notes. [Slide plan](schneider-electric/slide-plan.txt) · [15-slide rollback checkpoint](https://github.com/Bowen-Xue-ac2/bowen_pre_stage/tree/schneider-15p-before-case-redesign/schneider-electric)
+The first click reveals the SEIL title. The second adds Group 5 and the presentation date. On slides 11 and 12, each click or arrow key advances one stage. The social case on slide 12 pages horizontally between stages. Select a stage or drag the marker to revisit it. The static PowerPoint shows both complete pathways with editable text and includes the original models in the slide notes. [Slide plan](schneider-electric/slide-plan.txt) · [15-slide rollback checkpoint](https://github.com/Bowen-Xue-ac2/bowen_pre_stage/tree/schneider-15p-before-case-redesign/schneider-electric)
 
 ### SILCAI · Product Sandbox
 
