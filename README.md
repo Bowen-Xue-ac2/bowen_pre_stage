@@ -36,7 +36,7 @@ This is the public distribution repository for the built sites. Editable authori
 | 14 | Three UN icon cards for SDGs 13, 4 and 8 |
 | 15–16 | Conclusion and references |
 
-The first two clicks reveal the opening questions. On slides 7 and 11, each click or arrow key advances one stage. Select a stage or drag the marker to revisit it. The static PowerPoint shows both complete pathways with editable text and includes the original models in the slide notes. [Slide plan](schneider-electric/slide-plan.txt) · [15-slide rollback checkpoint](https://github.com/Bowen-Xue-ac2/bowen_pre_stage/tree/schneider-15p-before-case-redesign/schneider-electric)
+The first two clicks reveal the opening questions. On slides 7 and 11, each click or arrow key advances one stage. The social case on slide 11 pages horizontally between stages. Select a stage or drag the marker to revisit it. The static PowerPoint shows both complete pathways with editable text and includes the original models in the slide notes. [Slide plan](schneider-electric/slide-plan.txt) · [15-slide rollback checkpoint](https://github.com/Bowen-Xue-ac2/bowen_pre_stage/tree/schneider-15p-before-case-redesign/schneider-electric)
 
 ### SILCAI · Product Sandbox
 
