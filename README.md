@@ -17,14 +17,14 @@ This is the public distribution repository for the built sites. Editable authori
 | Project | What you can explore | Open |
 | --- | --- | --- |
 | **Mr.3D · Annual Variance Review** | An eight-slide review of desktop printer assembly, break-even volume and annual budget variances | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/mr-3d/#/1) |
-| **Schneider Electric · Impact 2030** | A 14-slide group presentation with two editable Theory of Change tables and an animated supplier flowchart | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
+| **Schneider Electric · Impact 2030** | A 15-slide group presentation with two editable Theory of Change tables and an animated supplier flowchart | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
 | **People & Organisations · Topic 4** | Servant vs traditional leadership, told with animated visuals and staged reveals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/ppl-org/#/1) |
 | **US Airlines · Economy** | Fuel costs, price elasticity, and how airlines respond to rivals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/economy-pre/#/1) |
 | **SILCAI · Product Sandbox** | Rearrange a simulated mobile homepage and try a proposed feature | [Open showcase](https://bowen-xue-ac2.github.io/bowen_pre_stage/silcai-sandbox/) |
 
 ### Schneider Electric · Impact 2030
 
-The group presentation follows the original 12-slide sequence, with the youth education evidence after the mission and the value chain before SDG alignment. The opening traces the Schneider Electric emblem with GSAP DrawSVG. The next two clicks reveal one question each. Press **→** or click to advance. Press **←** to step back through a reveal.
+The group presentation follows the original 12-slide sequence, with the youth education evidence after the mission and the two Part 4 diagrams before SDG alignment. The opening traces the Schneider Electric emblem with GSAP DrawSVG. The next two clicks reveal one question each. Press **→** or click to advance. Press **←** to step back through a reveal.
 
 [Open the presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) · [Download the editable PowerPoint](schneider-electric/Schneider-Electric-Social-Impact.pptx?raw=true) · [Download the Slidev source](schneider-electric/editable-source.zip?raw=true)
 
@@ -34,8 +34,9 @@ The group presentation follows the original 12-slide sequence, with the youth ed
 | 4–5 | Three impact aims, packaging and workforce figures, and stakeholders |
 | 6–7 | Five-step fishbone and the social Theory of Change table |
 | 8–9 | Supplier emissions flowchart with a moving heartbeat and the environmental Theory of Change table |
-| 10–11 | Value-chain outcomes and their SDG links, followed by the three SDG cards |
-| 12–14 | Impact tracking, conclusion and references |
+| 10–11 | Part 4’s five-stage value chain and its seven-node operations flow with two branches after production |
+| 12 | The three SDG cards |
+| 13–15 | Impact tracking, value-chain takeaways with their SDG links, and references |
 
 Slides 7 and 9 reproduce the supplied models as HTML tables and editable PowerPoint tables. Each retains the timing, narrative and numbers under all five stages. The static PowerPoint shows each animation at its final step. [Slide plan](schneider-electric/slide-plan.txt) · [Photo credits](schneider-electric/photo-credits.txt)
 
