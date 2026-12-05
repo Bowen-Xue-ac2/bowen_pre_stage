@@ -29,15 +29,15 @@ This is the public distribution repository for the built sites. Editable authori
 | Slides | Content |
 | --- | --- |
 | 1–3 | Animated emblem, presenters and SEIL mission |
-| 4–5 | Decent Work bar chart, followed by the environmental and social cases |
-| 6–7 | Customer decarbonisation and its internal and external stakeholders |
-| 8–10 | Energy-transition skills, youth programme reach, and internal and external stakeholders |
-| 11–12 | Environmental and social Theories of Change, each in five stages |
-| 13 | Part 4 full-chain operations diagram |
+| 4 | Company value chain, from sourcing to after-sales |
+| 5–6 | Decent Work bar chart, followed by the environmental and social cases |
+| 7–8 | Customer decarbonisation and its internal and external stakeholders |
+| 9–11 | Energy-transition skills, youth programme reach, and internal and external stakeholders |
+| 12–13 | Environmental and social Theories of Change, each in five stages |
 | 14 | Three UN icon cards for SDGs 13, 4 and 8 |
 | 15–16 | Conclusion and references |
 
-The first click reveals the SEIL title. The second adds Group 5 and the presentation date. On slides 11 and 12, each click or arrow key advances one stage. The social case on slide 12 pages horizontally between stages. Select a stage or drag the marker to revisit it. The static PowerPoint shows both complete pathways with editable text and includes the original models in the slide notes. [Slide plan](schneider-electric/slide-plan.txt) · [15-slide rollback checkpoint](https://github.com/Bowen-Xue-ac2/bowen_pre_stage/tree/schneider-15p-before-case-redesign/schneider-electric)
+The first click reveals the SEIL title. The second adds Group 5 and the presentation date. On slides 12 and 13, each click or arrow key advances one stage. The social case on slide 13 pages horizontally between stages. Select a stage or drag the marker to revisit it. The static PowerPoint shows both complete pathways with editable text and includes the original models in the slide notes. [Slide plan](schneider-electric/slide-plan.txt) · [15-slide rollback checkpoint](https://github.com/Bowen-Xue-ac2/bowen_pre_stage/tree/schneider-15p-before-case-redesign/schneider-electric)
 
 ### SILCAI · Product Sandbox
 
