@@ -17,25 +17,26 @@ This is the public distribution repository for the built sites. Editable authori
 | Project | What you can explore | Open |
 | --- | --- | --- |
 | **Mr.3D · Annual Variance Review** | An eight-slide review of desktop printer assembly, break-even volume and annual budget variances | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/mr-3d/#/1) |
-| **Schneider Electric · Impact 2030** | A 12-slide social impact assessment with interactive diagrams for energy access and supplier emissions | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
+| **Schneider Electric · Impact 2030** | A 30-slide group presentation covering stakeholders, Theory of Change, the value chain and SDGs | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
 | **People & Organisations · Topic 4** | Servant vs traditional leadership, told with animated visuals and staged reveals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/ppl-org/#/1) |
 | **US Airlines · Economy** | Fuel costs, price elasticity, and how airlines respond to rivals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/economy-pre/#/1) |
 | **SILCAI · Product Sandbox** | Rearrange a simulated mobile homepage and try a proposed feature | [Open showcase](https://bowen-xue-ac2.github.io/bowen_pre_stage/silcai-sandbox/) |
 
 ### Schneider Electric · Impact 2030
 
-A working group presentation evaluating Schneider Electric’s environmental, social and economic impacts. It follows two theories of change through 2030 and connects the three impact aims to UN Sustainable Development Goals 7, 9 and 13. Selected slides retain editable placeholders for the group’s analysis and references.
+The 30-slide group presentation brings together four authored sections on Schneider Electric and the original staged diagrams. Press **→** or click to advance. Press **←** to revisit a slide or animation step.
 
-- **Browser presentation.** Click the slide or press **→** to advance. Press **←** to go back, including through individual reveals. [Open the interactive deck](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) · [Open the self-contained HTML version](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/heartbeat.html#/1)
-- **Static PowerPoint.** The 12-slide, 7.46 MB `.pptx` shows each slide fully revealed. Titles, body text, placeholders and diagram labels are editable in PowerPoint. [Download the editable PPTX](schneider-electric/Schneider-Electric-Social-Impact.pptx?raw=true)
-- **Authoring and sources.** The source archive includes the Slidev deck and the Mermaid definition. The slide plan records evidence and remaining content slots. [Download the source](schneider-electric/editable-source.zip?raw=true) · [Read the slide plan](schneider-electric/slide-plan.txt) · [View photo credits](schneider-electric/photo-credits.txt)
+[Play the presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) · [Download the static, editable PowerPoint](schneider-electric/Schneider-Electric-Social-Impact.pptx?raw=true)
 
-| Slides | What to look for |
+| Slides | Content |
 | --- | --- |
-| 1–4 | A circuit-board opening, the company mission and three impact aims |
-| 5–6 | Slide 5 uses a five-step fishbone diagram to follow energy access from project inputs to the 2030 goal. Slide 6 leaves space for the evaluation. |
-| 7–8 | Slide 7 uses six clicks to trace supplier qualification, factory upgrades and proposed emissions verification. The heartbeat moves to the current node. Slide 8 leaves space for the environmental evaluation. |
-| 9–12 | Photos illustrate the three UN goals, followed by working layouts for evaluation, conclusion and references |
+| 1–13 | Circuit-board opening, company and mission, three impact aims and stakeholders |
+| 14–18 | Theory of Change with a five-step fishbone and the group’s supporting figures |
+| 19–21 | Evaluation placeholders and supplier emissions, with a heartbeat that advances through seven nodes |
+| 22–25 | Value Chain, from upstream inputs to customer outcomes |
+| 26–30 | SDGs, evaluation and conclusion placeholders, and references |
+
+The PowerPoint preserves editable source text. Figures supplied as images remain images. The [original Slidev source](schneider-electric/editable-source.zip?raw=true) and [photo credits](schneider-electric/photo-credits.txt) are also available.
 
 ### SILCAI · Product Sandbox
 
