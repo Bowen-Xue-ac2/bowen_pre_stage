@@ -1,44 +1,20 @@
 Schneider Electric — Social Impact Assessment
 
-1. Schneider Electric emblem draws automatically. The next two clicks reveal one question each.
-2. SEIL mission and group presenters. Two reveals.
-3. Youth education and entrepreneurship. Original programme infographic, regional reach and 2025 targets from Part 1, page 4.
-4. Environmental, social and economic aims. Three cards enter together. Includes sustainable packaging and the 2025 workforce target and actual percentages from Part 2, pages 2–3.
-5. Internal and external stakeholders. Bridge into the two models.
-6. Theory of Change overview. Five fishbone branches appear in sequence.
-7. Social model from the Part 3 source, page 4. Editable table.
-8. Supplier emissions and verification. Six clicks move the heartbeat across seven nodes.
-9. Environmental model from the Part 3 source, page 3. Editable table.
-10. From inputs to impact. Original five-stage value-chain figure from Part 4, page 2. Its examples and SDG labels are visible.
-11. Full-chain management connects every stage. Seven nodes from Part 4, page 3. Production branches into testing → logistics and delivery → after-sales → impact. Includes partner roles and the statement on environmental and social requirements.
-12. The original SDG cards for goals 7, 9 and 13. One reveal.
-13. Social and environmental outcome measures. One reveal.
-14. Stability (SDG 8), responsibility (SDG 12) and impact (SDGs 7 and 13), from Part 4, page 4.
-15. Eight supplied references.
-
-Source-page comparison (original → presentation)
-
-Part 1
-1 → 1–2. Title and group identity are integrated into the opening and mission. The original title layout and date are omitted.
-2 → 2. Five names and roles are listed in text. The original donut diagram is omitted.
-3 → 2. Mission is retained. Vision is shortened, omitting the business model, quality, supply chain and resilient growth clauses. The photographs and original layout are omitted.
-4 → 3. The youth programme infographic, regional figures and targets are included. The original side labels (Social Responsibility, Global Outreach, Inclusive Education) are omitted.
-
-Part 2
-1 → 2, 4–5. Presenter credit and topics are integrated. The standalone cover and its photograph are omitted.
-2 → 4. All four figures are included. The original gauge and target bars are rendered as text. The three sustainability aims are condensed.
-3 → 4. Six target and actual figures are plotted and the 2030 leadership goal is included. The equal-opportunity and workplace safety/inclusion statements are condensed out.
-4 → 4. All three Decent Work figures are included. The three-column progression and its worker-rights and working-conditions explanation are omitted.
-5 → 5. Six stakeholder groups are identified. The Chief Sustainability Officer title and some responsibility details are condensed.
-
-Part 3
-1 → 2, 6. Presenter and section title are integrated. The standalone cover and subtitle are omitted.
-2 → 6. All five stages and their main explanations appear on a click-through fishbone. The guiding principle and five original photographs are omitted.
-3 → 9. Environmental Theory of Change table rebuilt as an editable table.
-4 → 7. Social Theory of Change table rebuilt as an editable table.
-
-Part 4
-1 → 2, 10. Presenter credit and subject are integrated. The cover's three-part upstream/core/downstream overview and its transition sentence are not reproduced as a separate diagram.
-2 → 10. Five-stage diagram with examples and stage-specific SDG labels.
-3 → 11. Seven-node branching diagram with all six connections, node descriptions, supporting partners and cross-chain requirements.
-4 → 14. All three takeaways and associated SDGs. Original layout and navigation text are omitted.
+1. Intro. Trace the emblem and reveal the two questions.
+2. Presenters. Five members and their original responsibilities.
+3. Mission. SEIL’s mission and vision, with group-level scope identified for the subsequent evidence.
+4. Economic impact. Share of strategic suppliers implementing advanced Decent Work practices: 63%, 98%, 100% target.
+5. Preview the two cases: customer emissions and skills for the energy transition.
+6. Impact 1. Customer emissions saved or avoided since 2018.
+7. Environmental Theory of Change. Five linked milestones, adapted from Cheng’s Part 3 page 3; complete source wording in notes.
+8. Environmental stakeholders. Internal decision makers and technical teams; external customers and suppliers. Each role links back to the model.
+9. Impact 2. Employee and youth skills and career opportunities.
+10. Programme reach. Youth education and entrepreneurship infographic.
+11. Social Theory of Change. Editable five-stage model from Part 3 page 4.
+12. Social stakeholders. Internal training teams, mentors and employees; external schools, NGOs, learners and employers.
+13. Full-chain operations. Part 4 page 3, including both branches after production.
+14. SDG 13: Climate Action and customer decarbonisation.
+15. SDG 4: Quality Education and technical learning.
+16. SDG 8: Decent Work and Economic Growth and supply-chain labour practices.
+17. Conclusion. What the evidence shows for customers, learners and supply-chain workers.
+18. References. Source reports, group disclosure and UN goal descriptions.
