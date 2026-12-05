@@ -1,4 +1,4 @@
-Slide 3 background and Goal 7 — Flakkebjerg agrivoltaic system. Photograph by Adam R. Jensen, distributed in the pvlib-python documentation. BSD-3-Clause; see pvlib-license.txt.
+Impact aims background and Goal 7 — Flakkebjerg agrivoltaic system. Photograph by Adam R. Jensen, distributed in the pvlib-python documentation. BSD-3-Clause; see pvlib-license.txt.
 https://github.com/pvlib/pvlib-python/blob/main/docs/sphinx/source/_images/agrivoltaics_system.jpg
 
 Goal 9 — DSCOVR launch on Falcon 9. SpaceX Photos, public domain per scikit-image's dataset documentation.
@@ -14,3 +14,6 @@ Photographs are displayed in cropped frames. Goal titles and descriptions: Unite
 https://sdgs.un.org/goals/goal7
 https://sdgs.un.org/goals/goal9
 https://sdgs.un.org/goals/goal13
+
+Opening emblem — Schneider Electric, vector path from Simple Icons.
+https://github.com/simple-icons/simple-icons/blob/develop/icons/schneiderelectric.svg

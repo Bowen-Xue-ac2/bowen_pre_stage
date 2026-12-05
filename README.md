@@ -24,13 +24,13 @@ This is the public distribution repository for the built sites. Editable authori
 
 ### Schneider Electric · Impact 2030
 
-The group presentation follows the original 12-slide sequence, with the youth education evidence after the mission and the value chain before SDG alignment. Press **→** or click to advance. Press **←** to step back through a reveal.
+The group presentation follows the original 12-slide sequence, with the youth education evidence after the mission and the value chain before SDG alignment. The opening traces the Schneider Electric emblem with GSAP DrawSVG. The next two clicks reveal one question each. Press **→** or click to advance. Press **←** to step back through a reveal.
 
 [Open the presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) · [Download the editable PowerPoint](schneider-electric/Schneider-Electric-Social-Impact.pptx?raw=true) · [Download the Slidev source](schneider-electric/editable-source.zip?raw=true)
 
 | Slides | Content |
 | --- | --- |
-| 1–3 | Circuit-board opening, mission, presenters and youth education programme evidence |
+| 1–3 | Schneider Electric logo tracing, mission, presenters and youth education programme evidence |
 | 4–5 | Three impact aims, packaging and workforce figures, and stakeholders |
 | 6–7 | Five-step fishbone and the social Theory of Change table |
 | 8–9 | Supplier emissions flowchart with a moving heartbeat and the environmental Theory of Change table |
