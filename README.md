@@ -17,26 +17,26 @@ This is the public distribution repository for the built sites. Editable authori
 | Project | What you can explore | Open |
 | --- | --- | --- |
 | **Mr.3D · Annual Variance Review** | An eight-slide review of desktop printer assembly, break-even volume and annual budget variances | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/mr-3d/#/1) |
-| **Schneider Electric · Impact 2030** | A 30-slide group presentation covering stakeholders, Theory of Change, the value chain and SDGs | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
+| **Schneider Electric · Impact 2030** | A 13-slide group presentation with two editable Theory of Change tables and an animated supplier flowchart | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
 | **People & Organisations · Topic 4** | Servant vs traditional leadership, told with animated visuals and staged reveals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/ppl-org/#/1) |
 | **US Airlines · Economy** | Fuel costs, price elasticity, and how airlines respond to rivals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/economy-pre/#/1) |
 | **SILCAI · Product Sandbox** | Rearrange a simulated mobile homepage and try a proposed feature | [Open showcase](https://bowen-xue-ac2.github.io/bowen_pre_stage/silcai-sandbox/) |
 
 ### Schneider Electric · Impact 2030
 
-The 30-slide group presentation brings together four authored sections on Schneider Electric and the original staged diagrams. Press **→** or click to advance. Press **←** to revisit a slide or animation step.
+The group presentation follows the original 12-slide sequence, with a value-chain page inserted before SDG alignment. Press **→** or click to advance. Press **←** to step back through a reveal.
 
-[Play the presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) · [Download the static, editable PowerPoint](schneider-electric/Schneider-Electric-Social-Impact.pptx?raw=true)
+[Open the presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) · [Download the editable PowerPoint](schneider-electric/Schneider-Electric-Social-Impact.pptx?raw=true) · [Download the Slidev source](schneider-electric/editable-source.zip?raw=true)
 
 | Slides | Content |
 | --- | --- |
-| 1–13 | Circuit-board opening, company and mission, three impact aims and stakeholders |
-| 14–18 | Theory of Change with a five-step fishbone and the group’s supporting figures |
-| 19–21 | Evaluation placeholders and supplier emissions, with a heartbeat that advances through seven nodes |
-| 22–25 | Value Chain, from upstream inputs to customer outcomes |
-| 26–30 | SDGs, evaluation and conclusion placeholders, and references |
+| 1–4 | Circuit-board opening, mission, presenters, three impact aims and stakeholders |
+| 5–6 | Five-step fishbone and the social Theory of Change table |
+| 7–8 | Supplier emissions flowchart with a moving heartbeat and the environmental Theory of Change table |
+| 9–10 | Value chain and SDG alignment |
+| 11–13 | Impact tracking, conclusion and references |
 
-The PowerPoint preserves editable source text. Figures supplied as images remain images. The [original Slidev source](schneider-electric/editable-source.zip?raw=true) and [photo credits](schneider-electric/photo-credits.txt) are also available.
+Slides 6 and 8 reproduce the supplied models as HTML tables and editable PowerPoint tables. Each retains the timing, narrative and numbers under all five stages. The static PowerPoint shows each animation at its final step. [Slide plan](schneider-electric/slide-plan.txt) · [Photo credits](schneider-electric/photo-credits.txt)
 
 ### SILCAI · Product Sandbox
 
