@@ -6,7 +6,7 @@ const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
 let page = 0, step = 0, openingMotion, activeTimeline;
 
 function imagePath(n) {
-  const file = {2: 'slide-02-name-fixed', 8: 'slide-08-ppt-original'}[n]
+  const file = {2: 'slide-02-name-fixed', 5: 'slide-05-labels', 8: 'slide-08-ppt-original'}[n]
     || 'slide-' + String(n).padStart(2, '0');
   return './assets/v22/' + file + '.webp';
 }
@@ -68,9 +68,20 @@ function makeTimeline(config) {
   rail.className='event-track';rail.setAttribute('aria-label','Select a Theory of Change stage');
   rail.innerHTML='<svg aria-hidden="true"><line x1="10%" x2="90%" y1="10" y2="10" stroke="#41634e" stroke-width="2"/><line class="event-ink" x1="10%" x2="10%" y1="10" y2="10" stroke="#9eeab4" stroke-width="2"/><circle class="event-marker" cx="10%" cy="10" r="5" fill="#a1f2b8"/></svg>';
   names.forEach((n,i)=>{const b=document.createElement('button');b.className='event-stop';b.type='button';b.value=i;b.textContent=n;rail.append(b)});
-  component.append(pane,rail);
+  const summary=document.createElement('div');
+  summary.className='timeline-summary';
+  for (const [name,date,narrative,measure] of config.stages) {
+    const column=document.createElement('article');
+    for (const [tag,text] of [['h2',name],['time',date],['p',narrative],['p',measure]]) {
+      const line=document.createElement(tag);
+      line.textContent=text;
+      column.append(line);
+    }
+    summary.append(column);
+  }
+  component.append(pane,summary,rail);
   canvas.append(component);
-  // At the last stop expose the single base image without a resampled crop.
+  // Keep the overview at the same final stop as the original animation.
   const finish = () => {
     const last = config.stages.length-1;
     component.classList.toggle('overview', component.position === component.pageSize*last);
@@ -135,7 +146,15 @@ function render() {
     openingMotion?.kill();
     page=n;activeTimeline=null;
     startPage(n);
-    if(references[n])canvas.append(referencePage(n));
+    const sheet=document.getElementById('sheet-'+n);
+    if(sheet) {
+      canvas.classList.add('reading-canvas');
+      canvas.append(sheet.content.cloneNode(true));
+      addReveal(n);
+    } else if(layout.timelines[n]) {
+      canvas.classList.add('timeline-canvas');
+      activeTimeline=makeTimeline(layout.timelines[n]);
+    } else if(references[n])canvas.append(referencePage(n));
     else {
       const base=image(n,'slide-image',slides[n-1].text.replace('77th December','7th December') || 'Presentation slide '+n);
       base.addEventListener('error',()=>{if(!base.isConnected)return;const msg=document.createElement('p');msg.className='load-error';msg.textContent='Slide '+n+' could not be loaded.';base.parentElement.append(msg)});
@@ -151,7 +170,6 @@ function render() {
       addReveal(n);
     }
     if(n===layout.cover.page) makeCover();
-    if(layout.timelines[n]) activeTimeline=makeTimeline(layout.timelines[n]);
   }
   if(changed || k!==step){
     step=k;
