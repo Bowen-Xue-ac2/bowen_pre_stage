@@ -50,8 +50,15 @@ class ImpactTimeline extends HTMLElement {
     });
     this.panel.addEventListener('scroll', () => this.paint(), {passive:true});
     this.select(Number(this.dataset.step || 0), true);
+    this.panelSize=this.pageSize;
+    this.resizeObserver=new ResizeObserver(() => {
+      if(this.panelSize===this.pageSize)return;
+      this.panelSize=this.pageSize;
+      this.select(Number(this.dataset.step),true);
+    });
+    this.resizeObserver.observe(this.panel);
   }
-  disconnectedCallback() { cancelAnimationFrame(this.frame); }
+  disconnectedCallback() { cancelAnimationFrame(this.frame); this.resizeObserver?.disconnect(); }
   request(index) {
     this.dispatchEvent(new CustomEvent('timeline-select', {bubbles:true, detail:index}));
   }
