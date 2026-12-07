@@ -5,7 +5,11 @@ let slides, canvas;
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
 let page = 0, step = 0, openingMotion, activeTimeline;
 
-function imagePath(n) { return './assets/v22/slide-' + String(n).padStart(2,'0') + '.webp'; }
+function imagePath(n) {
+  const file = {2: 'slide-02-name-fixed', 8: 'slide-08-ppt-original'}[n]
+    || 'slide-' + String(n).padStart(2, '0');
+  return './assets/v22/' + file + '.webp';
+}
 function image(n, className, description = '') {
   const node = new Image();
   node.className = className;
@@ -187,7 +191,7 @@ addEventListener('keydown',e=>{
 addEventListener('resize',sizeStage);
 addEventListener('hashchange',render);
 sizeStage();
-fetch('./assets/v22/slides.json')
+fetch('./assets/v22/slides.json?v=ppt-original-2222ec3')
   .then(response=>{if(!response.ok)throw new Error();return response.json()})
   .then(data=>{if(data.length!==layout.pages)throw new Error();slides=data;render()})
   .catch(()=>{status.removeAttribute('id');status.className='load-error';status.textContent='The presentation could not be loaded. Please reload.'});
