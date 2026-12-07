@@ -19,7 +19,7 @@ function image(n, className, description = '') {
   return node;
 }
 function sizeStage() {
-  const scale = Math.min(innerWidth / 1600, innerHeight / 900);
+  const scale = Math.min(innerWidth / 1600, stage.clientHeight / 900);
   stage.style.setProperty('--scale',scale);
 }
 function limit(n) { return n===layout.cover.page ? 2 : layout.timelines[n]?.stages.length-1 || 0; }
@@ -90,21 +90,54 @@ function makeTimeline(config) {
   return component;
 }
 function referencePage(n) {
-  const sheet=document.createElement('section');
-  sheet.className='citations';
-  const title=document.createElement('h1');
-  title.textContent='References List';
-  const list=document.createElement('ul');
-  for(const entry of references[n]) {
-    const item=document.createElement('li');
-    item.append(document.createTextNode(entry.author+' '));
-    const source=document.createElement(entry.url?'a':'span');
-    source.textContent=entry.title;
-    if(entry.url){source.href=entry.url;source.target='_blank';source.rel='noopener noreferrer'}
-    item.append(source);list.append(item);
+  const sheet = document.createElement('section');
+  sheet.className = 'citations';
+  const heading = document.createElement('h1');
+  heading.textContent = 'References';
+  const list = document.createElement('ul');
+  list.setAttribute('aria-label', 'APA 7 references');
+  for (const id of references[n]) {
+    const entry = referenceEntries[id];
+    const item = document.createElement('li');
+    item.append(entry.author + ' ');
+    const title = document.createElement('em');
+    title.textContent = entry.title;
+    item.append(title, entry.type ? ' [' + entry.type + ']. ' : '. ', sourceLink(entry, entry.url));
+    list.append(item);
   }
-  sheet.append(title,list);
+  sheet.append(heading, list);
   return sheet;
+}
+
+function sourceLink(entry, text) {
+  const link = document.createElement('a');
+  link.href = entry.url;
+  link.textContent = text;
+  link.title = entry.title;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function updateSlideSources(n) {
+  const strip = document.getElementById('slide-sources');
+  const ids = slideSources[n] || [];
+  strip.hidden = !ids.length;
+  document.body.classList.toggle('has-slide-sources', !!ids.length);
+  strip.replaceChildren();
+  if (ids.length) {
+    // All entries on a given slide currently share one group author.
+    const first = referenceEntries[ids[0]].author.match(/^(.*?)\. \(/);
+    strip.append('(' + first[1] + ', ');
+    ids.forEach((id, i) => {
+      const entry = referenceEntries[id];
+      const year = entry.author.match(/\((n\.d\.|\d{4}[a-z]?)(?:, .*?)?\)\.$/)[1];
+      if (i) strip.append(', ');
+      strip.append(sourceLink(entry, year));
+    });
+    strip.append(')');
+  }
+  sizeStage();
 }
 
 // Bounds of the original title or chart in the 1600 × 900 export.
@@ -145,6 +178,7 @@ function render() {
   if(changed){
     openingMotion?.kill();
     page=n;activeTimeline=null;
+    updateSlideSources(n);
     startPage(n);
     const sheet=document.getElementById('sheet-'+n);
     if(sheet) {
