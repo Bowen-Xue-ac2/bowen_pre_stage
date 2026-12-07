@@ -1,7 +1,8 @@
 const stage = document.querySelector('#stage');
 const status = document.querySelector('#status');
 const names = ['Inputs','Processes','Outputs','Outcomes','Impact'];
-let slides;
+let slides, canvas;
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
 let page = 0, step = 0, openingMotion, activeTimeline;
 
 function imagePath(n) { return './assets/v22/slide-' + String(n).padStart(2,'0') + '.webp'; }
@@ -15,7 +16,7 @@ function image(n, className, description = '') {
 }
 function sizeStage() {
   const scale = Math.min(innerWidth / 1600, innerHeight / 900);
-  stage.style.transform = 'translate(-50%,-50%) scale('+scale+')';
+  stage.style.setProperty('--scale',scale);
 }
 function limit(n) { return n===layout.cover.page ? 2 : layout.timelines[n]?.stages.length-1 || 0; }
 function go(n,k) {
@@ -38,7 +39,7 @@ function makeCover() {
   title.className='cover-title';
   title.textContent=slides[page-1].text.split('\n')[0].trim();
   layer.append(logoTemplate.content.cloneNode(true),title);
-  stage.append(layer);
+  canvas.append(layer);
   openingMotion=drawSchneiderMark(layer.querySelector('.se-mark'),gsap,DrawSVGPlugin);
 }
 function makeTimeline(config) {
@@ -64,7 +65,7 @@ function makeTimeline(config) {
   rail.innerHTML='<svg aria-hidden="true"><line x1="10%" x2="90%" y1="10" y2="10" stroke="#41634e" stroke-width="2"/><line class="event-ink" x1="10%" x2="10%" y1="10" y2="10" stroke="#9eeab4" stroke-width="2"/><circle class="event-marker" cx="10%" cy="10" r="5" fill="#a1f2b8"/></svg>';
   names.forEach((n,i)=>{const b=document.createElement('button');b.className='event-stop';b.type='button';b.value=i;b.textContent=n;rail.append(b)});
   component.append(pane,rail);
-  stage.append(component);
+  canvas.append(component);
   // At the last stop expose the single base image without a resampled crop.
   const finish = () => {
     const last = config.stages.length-1;
@@ -72,6 +73,53 @@ function makeTimeline(config) {
   };
   pane.addEventListener('scroll',finish);
   return component;
+}
+function referencePage(n) {
+  const sheet=document.createElement('section');
+  sheet.className='citations';
+  const title=document.createElement('h1');
+  title.textContent='References List';
+  const list=document.createElement('ul');
+  for(const entry of references[n]) {
+    const item=document.createElement('li');
+    item.append(document.createTextNode(entry.author+' '));
+    const source=document.createElement(entry.url?'a':'span');
+    source.textContent=entry.title;
+    if(entry.url){source.href=entry.url;source.target='_blank';source.rel='noopener noreferrer'}
+    item.append(source);list.append(item);
+  }
+  sheet.append(title,list);
+  return sheet;
+}
+
+// Bounds of the original title or chart in the 1600 × 900 export.
+const reveals={
+  4:[40,266,1330,155],7:[34,282,1450,260],14:[35,350,1080,160],17:[35,352,1510,226],
+  8:[650,250,930,575],9:[820,230,750,555],11:[20,110,775,555],18:[65,165,1465,622]
+};
+function startPage(n) {
+  // Remove an interrupted exit before starting another. The active page alone
+  // handles controls even while the preceding page is still visible.
+  stage.querySelector('.leaving')?.remove();
+  const previous=stage.querySelector('.frame');
+  const frame=document.createElement('div');
+  frame.className='frame';
+  canvas=document.createElement('div');canvas.className='canvas';
+  if(references[n])canvas.classList.add('reference-canvas');
+  frame.append(canvas);stage.append(frame);
+  if(previous && !reduceMotion.matches) {
+    previous.inert=true;previous.setAttribute('aria-hidden','true');
+    previous.classList.add('leaving');frame.classList.add('entering');
+    previous.addEventListener('animationend',e=>{if(e.target===previous)previous.remove()});
+    // Switching reduced-motion on mid-transition cancels CSS animations.
+    previous.addEventListener('animationcancel',e=>{if(e.target===previous && e.animationName==='page-out')previous.remove()});
+  } else previous?.remove();
+}
+function addReveal(n) {
+  if(!reveals[n] || reduceMotion.matches)return;
+  const veil=document.createElement('div');veil.className='region-reveal';
+  veil.setAttribute('aria-hidden','true');box(veil,reveals[n]);canvas.append(veil);
+  veil.addEventListener('animationend',()=>veil.remove(),{once:true});
 }
 function render() {
   if(!slides)return;
@@ -82,16 +130,21 @@ function render() {
   if(changed){
     openingMotion?.kill();
     page=n;activeTimeline=null;
-    const base=image(n,'slide-image',slides[n-1].text.replace('77th December','7th December') || 'Presentation slide '+n);
-    base.addEventListener('error',()=>{if(!base.isConnected)return;const msg=document.createElement('p');msg.className='load-error';msg.textContent='Slide '+n+' could not be loaded.';stage.append(msg)});
-    stage.replaceChildren(base);
-    for (const ref of slides[n-1].links) {
-      const href=new URL(ref.url);
-      if(!['http:','https:'].includes(href.protocol))continue;
-      const link=document.createElement('a');link.className='ref-link';
-      link.href=href.href;link.target='_blank';link.rel='noopener noreferrer';
-      link.setAttribute('aria-label',href.href);
-      const [x,y,w,h]=ref.rect;box(link,[1600*x,900*y,1600*w,900*h]);stage.append(link);
+    startPage(n);
+    if(references[n])canvas.append(referencePage(n));
+    else {
+      const base=image(n,'slide-image',slides[n-1].text.replace('77th December','7th December') || 'Presentation slide '+n);
+      base.addEventListener('error',()=>{if(!base.isConnected)return;const msg=document.createElement('p');msg.className='load-error';msg.textContent='Slide '+n+' could not be loaded.';base.parentElement.append(msg)});
+      canvas.append(base);
+      for (const ref of slides[n-1].links) {
+        const href=new URL(ref.url);
+        if(!['http:','https:'].includes(href.protocol))continue;
+        const link=document.createElement('a');link.className='ref-link';
+        link.href=href.href;link.target='_blank';link.rel='noopener noreferrer';
+        link.setAttribute('aria-label',href.href);
+        const [x,y,w,h]=ref.rect;box(link,[1600*x,900*y,1600*w,900*h]);canvas.append(link);
+      }
+      addReveal(n);
     }
     if(n===layout.cover.page) makeCover();
     if(layout.timelines[n]) activeTimeline=makeTimeline(layout.timelines[n]);
@@ -99,7 +152,7 @@ function render() {
   if(changed || k!==step){
     step=k;
     if(activeTimeline)activeTimeline.select(k,changed);
-    const layer=stage.querySelector('.cover-layer');
+    const layer=canvas.querySelector('.cover-layer');
     if(layer){layer.classList.toggle('speaking',k>0);layer.classList.toggle('cover-complete',k===2);}
     status.textContent='Slide '+n+' of '+layout.pages+(activeTimeline?', '+names[k]:'');
   }
