@@ -17,27 +17,25 @@ This is the public distribution repository for the built sites. Editable authori
 | Project | What you can explore | Open |
 | --- | --- | --- |
 | **Mr.3D · Annual Variance Review** | An eight-slide review of desktop printer assembly, break-even volume and annual budget variances | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/mr-3d/#/1) |
-| **Schneider Electric · Impact 2030** | A 16-slide presentation on decent work, customer decarbonisation and energy-transition skills | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
+| **Schneider Electric · Impact 2030** | A 22-slide presentation on the value chain, sustainability impacts and the Sustainable Development Goals | [Open presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) |
 | **People & Organisations · Topic 4** | Servant vs traditional leadership, told with animated visuals and staged reveals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/ppl-org/#/1) |
 | **US Airlines · Economy** | Fuel costs, price elasticity, and how airlines respond to rivals | [Launch presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/economy-pre/#/1) |
 | **SILCAI · Product Sandbox** | Rearrange a simulated mobile homepage and try a proposed feature | [Open showcase](https://bowen-xue-ac2.github.io/bowen_pre_stage/silcai-sandbox/) |
 
 ### Schneider Electric · Impact 2030
 
-[Open the presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/#/1) · [Download the editable PowerPoint](schneider-electric/Schneider-Electric-Social-Impact.pptx?raw=true) · [Download the Slidev source](schneider-electric/editable-source.zip?raw=true)
+[Open the 22-slide presentation](https://bowen-xue-ac2.github.io/bowen_pre_stage/schneider-electric/heartbeat.html#/1)
 
 | Slides | Content |
 | --- | --- |
-| 1–3 | Animated emblem, presenters and SEIL mission |
-| 4 | Company value chain, from sourcing to after-sales |
-| 5–6 | Decent Work bar chart, followed by the environmental and social cases |
-| 7–8 | Customer decarbonisation and its internal and external stakeholders |
-| 9–11 | Energy-transition skills, youth programme reach, and internal and external stakeholders |
-| 12–13 | Environmental and social Theories of Change, each in five stages |
-| 14 | Three UN icon cards for SDGs 13, 4 and 8 |
-| 15–16 | Conclusion and references |
+| 1–3 | Opening, presenters, vision and mission |
+| 4–6 | Value chain and its implications |
+| 7–13 | Economic, environmental and social impacts, stakeholders and youth education |
+| 14–16 | Theory of Change, including the environmental and social pathways |
+| 17–19 | Three Sustainable Development Goals and conclusion |
+| 20–22 | References and closing slide |
 
-The first click reveals the SEIL title. The second adds Group 5 and the presentation date. On slides 12 and 13, each click or arrow key advances one stage. The social case on slide 13 pages horizontally between stages. Select a stage or drag the marker to revisit it. The static PowerPoint shows both complete pathways with editable text and includes the original models in the slide notes. [Slide plan](schneider-electric/slide-plan.txt) · [15-slide rollback checkpoint](https://github.com/Bowen-Xue-ac2/bowen_pre_stage/tree/schneider-15p-before-case-redesign/schneider-electric)
+Click or use the arrow keys to present. Swipe on touch screens. The environmental pathway on slide 15 moves vertically and the social pathway on slide 16 moves horizontally. Use the goal icons on slide 18 and the reference links on slides 20–21 to open their sources.
 
 ### SILCAI · Product Sandbox
 
@@ -142,7 +140,7 @@ bowen_pre_stage/
 ├── interview/              # Separate published project
 ├── schneider-electric/
 │   ├── index.html          # Interactive Slidev deck
-│   ├── heartbeat.html      # Self-contained interactive deck
+│   ├── heartbeat.html      # Interactive presentation entry
 │   ├── Schneider-Electric-Social-Impact.pptx
 │   ├── editable-source.zip
 │   ├── slide-plan.txt

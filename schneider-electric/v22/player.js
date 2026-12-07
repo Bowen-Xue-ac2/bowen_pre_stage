@@ -1,0 +1,140 @@
+const stage = document.querySelector('#stage');
+const status = document.querySelector('#status');
+const names = ['Inputs','Processes','Outputs','Outcomes','Impact'];
+let slides;
+let page = 0, step = 0, openingMotion, activeTimeline;
+
+function imagePath(n) { return './assets/v22/slide-' + String(n).padStart(2,'0') + '.webp'; }
+function image(n, className, description = '') {
+  const node = new Image();
+  node.className = className;
+  node.alt = description;
+  node.draggable = false;
+  node.src = imagePath(n);
+  return node;
+}
+function sizeStage() {
+  const scale = Math.min(innerWidth / 1600, innerHeight / 900);
+  stage.style.transform = 'translate(-50%,-50%) scale('+scale+')';
+}
+function limit(n) { return n===layout.cover.page ? 2 : layout.timelines[n]?.stages.length-1 || 0; }
+function go(n,k) {
+  const hash = '#/'+n+(k?'?clicks='+k:'');
+  if(location.hash!==hash) location.hash=hash;
+  render();
+}
+function next(dir) {
+  if(dir>0 && step<limit(page)) go(page,step+1);
+  else if(dir<0 && step>0) go(page,step-1);
+  else if(page+dir>=1 && page+dir<=layout.pages) go(page+dir,dir<0?limit(page-1):0);
+}
+function box(node,[x,y,w,h]) {
+  Object.assign(node.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+}
+function makeCover() {
+  const layer = document.createElement('div');
+  layer.className='cover-layer';
+  const title=document.createElement('div');
+  title.className='cover-title';
+  title.textContent=slides[page-1].text.split('\n')[0].trim();
+  layer.append(logoTemplate.content.cloneNode(true),title);
+  stage.append(layer);
+  openingMotion=drawSchneiderMark(layer.querySelector('.se-mark'),gsap,DrawSVGPlugin);
+}
+function makeTimeline(config) {
+  const component=document.createElement('impact-timeline');
+  component.setAttribute('orientation',config.orientation);
+  const pane=document.createElement('div');
+  pane.className='event-window';
+  component.className='model';
+  const label=document.createElement('div');
+  label.className='model-label';label.textContent=config.label;
+  const heading=document.createElement('h1');
+  heading.className='model-title';heading.textContent=config.title;
+  component.append(label,heading);
+  for (const [name,date,narrative,measure] of config.stages) {
+    const card=document.createElement('section');card.className='event-detail';
+    const sub=document.createElement('div');sub.className='stage-label';sub.textContent=name+' · '+date;
+    const copy=document.createElement('div');copy.className='stage-copy';
+    for(const text of [narrative,measure]){const para=document.createElement('p');para.textContent=text;copy.append(para)}
+    card.append(sub,copy);pane.append(card);
+  }
+  const rail=document.createElement('nav');
+  rail.className='event-track';rail.setAttribute('aria-label','Select a Theory of Change stage');
+  rail.innerHTML='<svg aria-hidden="true"><line x1="10%" x2="90%" y1="10" y2="10" stroke="#41634e" stroke-width="2"/><line class="event-ink" x1="10%" x2="10%" y1="10" y2="10" stroke="#9eeab4" stroke-width="2"/><circle class="event-marker" cx="10%" cy="10" r="5" fill="#a1f2b8"/></svg>';
+  names.forEach((n,i)=>{const b=document.createElement('button');b.className='event-stop';b.type='button';b.value=i;b.textContent=n;rail.append(b)});
+  component.append(pane,rail);
+  stage.append(component);
+  // At the last stop expose the single base image without a resampled crop.
+  const finish = () => {
+    const last = config.stages.length-1;
+    component.classList.toggle('overview', component.position === component.pageSize*last);
+  };
+  pane.addEventListener('scroll',finish);
+  return component;
+}
+function render() {
+  if(!slides)return;
+  const match=location.hash.match(/^#\/(\d+)(?:\?(?:clicks=)?(\d+))?$/);
+  const n=Math.max(1,Math.min(layout.pages,Number(match?.[1])||1));
+  const k=Math.max(0,Math.min(limit(n),Number(match?.[2])||0));
+  const changed=n!==page;
+  if(changed){
+    openingMotion?.kill();
+    page=n;activeTimeline=null;
+    const base=image(n,'slide-image',slides[n-1].text.replace('77th December','7th December') || 'Presentation slide '+n);
+    base.addEventListener('error',()=>{if(!base.isConnected)return;const msg=document.createElement('p');msg.className='load-error';msg.textContent='Slide '+n+' could not be loaded.';stage.append(msg)});
+    stage.replaceChildren(base);
+    for (const ref of slides[n-1].links) {
+      const href=new URL(ref.url);
+      if(!['http:','https:'].includes(href.protocol))continue;
+      const link=document.createElement('a');link.className='ref-link';
+      link.href=href.href;link.target='_blank';link.rel='noopener noreferrer';
+      link.setAttribute('aria-label',href.href);
+      const [x,y,w,h]=ref.rect;box(link,[1600*x,900*y,1600*w,900*h]);stage.append(link);
+    }
+    if(n===layout.cover.page) makeCover();
+    if(layout.timelines[n]) activeTimeline=makeTimeline(layout.timelines[n]);
+  }
+  if(changed || k!==step){
+    step=k;
+    if(activeTimeline)activeTimeline.select(k,changed);
+    const layer=stage.querySelector('.cover-layer');
+    if(layer){layer.classList.toggle('speaking',k>0);layer.classList.toggle('cover-complete',k===2);}
+    status.textContent='Slide '+n+' of '+layout.pages+(activeTimeline?', '+names[k]:'');
+  }
+}
+stage.addEventListener('timeline-select',e=>{
+  // From the full model, select Impact again to read its narrative at speaking size.
+  if(activeTimeline && step===limit(page) && e.detail===step){
+    activeTimeline.classList.toggle('overview');
+  } else go(page,e.detail);
+});
+let pointer,skipClick=false;
+stage.addEventListener('pointerdown',e=>{
+  skipClick=false;
+  if(e.isPrimary && e.button===0 && !e.target.closest('.event-track'))pointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+stage.addEventListener('pointercancel',()=>{pointer=null;});
+stage.addEventListener('pointerup',e=>{
+  if(pointer?.id!==e.pointerId)return;
+  const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;pointer=null;
+  if(Math.abs(dx)>Math.max(32,stage.getBoundingClientRect().width*.05) && Math.abs(dx)>Math.abs(dy)*1.25){
+    skipClick=true;next(dx<0?1:-1);
+  }
+});
+stage.addEventListener('click',e=>{if(!skipClick && !e.target.closest('a,button,.event-track'))next(1);skipClick=false;});
+addEventListener('keydown',e=>{
+  if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey)return;
+  if(e.key===' ' && e.target.closest?.('button'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next(1);}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();next(-1);}
+  else if(e.key==='Home')go(1,0);else if(e.key==='End')go(layout.pages,0);
+});
+addEventListener('resize',sizeStage);
+addEventListener('hashchange',render);
+sizeStage();
+fetch('./assets/v22/slides.json')
+  .then(response=>{if(!response.ok)throw new Error();return response.json()})
+  .then(data=>{if(data.length!==layout.pages)throw new Error();slides=data;render()})
+  .catch(()=>{status.removeAttribute('id');status.className='load-error';status.textContent='The presentation could not be loaded. Please reload.'});
